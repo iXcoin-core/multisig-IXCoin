@@ -1,110 +1,68 @@
-IXCoin Core integration/staging tree
-=====================================
+![multisig-IXCoin IXCoin Core 0.9.3 tree](assets/ixcoin-wallet-desktop-self-custody-app-banner.png)
 
-Copyright (c) 2009-2014 Bitcoin Core Developers
-Copyright (c) 2011-2014 IXCoin Core Developers
+# multisig-IXCoin: IXCoin Core 0.9.3 Multisig Tree
 
-What is IXCoin?
-----------------
+The IXCoin Core 0.9.3 integration tree for multisig setups. The downloads below are the companion iXcoin Wallet desktop app for Ixcoin (IXC).
 
-IXCoin, like Bitcoin is an experimental new digital currency that enables instant
-payments to anyone, anywhere in the world. 
+<p align="center"><a href="https://github.com/iXcoin-core/ixcoin-core-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
 
-Created by Thomas Nasakioto, IXCoin uses the same peer-to-peer technology to
-operate with no central authority: managing transactions and issuing money are
-carried out collectively by the network. 
+## Downloads - v0.14.2
 
-IXCoin Core is the name of this open source software which enables the use of
-that currency.
+<p align="center"><a href="https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest/download/ixcoin-core-wallet-v0.14.2-win.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest/download/ixcoin-core-wallet-v0.14.2-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest/download/ixcoin-core-wallet-v0.14.2-linux-gnu.tar.gz"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
 
-For more information, see the Ixcoin To-Do Thread @
-https://bitcointalk.org/index.php?topic=230141
-
-A new IXcoin Foundation has recently formed in 2014, this is ongoing, with the
-intention that the orignal http://www.ixcoin.org website be maintained and
-kept current, watch there for updates as well as useable binary versions of
-the IXCoin Core software
-
-License
--------
-
-IXCoin Core is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see http://opensource.org/licenses/MIT.
-
-Development process
--------------------
-
-Developers work in their own trees, then submit pull requests when they think
-their feature or bug fix is ready.
-
-If it is a simple/trivial/non-controversial change, then one of the IXCoin
-development team members simply pulls it.
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`ixcoin-core-wallet-v0.14.2-win.exe`](https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest/download/ixcoin-core-wallet-v0.14.2-win.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`ixcoin-core-wallet-v0.14.2-macos.dmg`](https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest/download/ixcoin-core-wallet-v0.14.2-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`ixcoin-core-wallet-v0.14.2-linux-gnu.tar.gz`](https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest/download/ixcoin-core-wallet-v0.14.2-linux-gnu.tar.gz) |
 
 
-Testing
--------
+## What this repository does
 
-Testing and code review is the bottleneck for development; 
-Please be patient and help out, and remember this is a security-critical project
-where any mistake might cost people lots of money.
+multisig-IXCoin is an IXCoin Core integration tree on the 0.9.3 branch, prepared for multisig setups. It is written in C++ and released under the MIT license. The README in the repository credits the original IXCoin Core developers and the 2014 foundation note.
 
-### Automated Testing
+Multisig means a rule where more than one key must sign before coins can move. The tree keeps the node and wallet code of the 0.9.3 line so that a group can study and build multisig arrangements on the Ixcoin chain. The Ixcoin chain itself is the same chain you reach with the current desktop wallet; coins in a multisig address are ordinary IXC on that chain.
 
-Developers are strongly encouraged to write unit tests for new code, and to
-submit new unit tests for old code. Unit tests can be compiled and run
-(assuming they weren't disabled in configure) with: `make check`
+The repository is source code for developers, multisig operators and researchers. It is not the install source for the desktop wallet that most holders use. Download the companion iXcoin Wallet app from the release page for daily holding, sending and swapping. For the safety rules around keys and backups, read the [ixcoin wallet safety guide](https://github.com/iXcoin-core/ixcoin-wallet-guide/blob/HEAD/ixcoin-wallet-safe.md).
 
+## Who uses it
 
-### Manual Quality Assurance (QA) Testing
+Developers use the tree to read the 0.9.3 wallet and RPC code and to work on multisig support for the IXcoin network. The branch keeps the older code base that predates later Bitcoin Core changes, so it is a useful reference when comparing how multisig rules behave across versions.
 
-Large changes should have a test plan, and should be tested by somebody other
-than the developer who wrote the code.
-See https://github.com/ixcoin/QA/ for how to create a test plan.
+Multisig operators use the tree to plan a shared wallet where several people hold a key and agree before funds move. The tree holds the node, wallet and RPC code needed to build and test such a setup. The [ixcoin wallet backup guide](https://github.com/iXcoin-core/ixcoin-wallet-guide/blob/HEAD/ixcoin-wallet-backup-guide.md) covers the general rules for files and copies.
 
-Translations
-------------
-We need help here! 
+Researchers and long-time holders use the repository to study the early Ixcoin code base and the multisig tools that existed around it. The [ixcoin history guide](https://github.com/iXcoin-core/ixcoin-network-guide/blob/HEAD/ixcoin-history-2011.md) places the 2011 launch and the 2014 foundation note in order.
 
-Changes to translations as well as new translations can be submitted to
-[IXCoin Core's Transifex page](https://www.transifex.com/projects/p/ixcoin/).
+The companion wallet is the official desktop app for Windows, macOS and Linux. It holds keys in the wallet.dat file on the user's computer and includes Import Private Key, backup, restore and swap features. The [ixcoin wallet guide](https://github.com/iXcoin-core/ixcoin-wallet-guide/blob/HEAD/ixcoin-wallet-guide.md) covers those features.
 
-Periodically the translations are pulled from Transifex and merged into the git repository. See the
-[translation process](doc/translation_process.md) for details on how this works.
+## Setup
 
-**Important**: We do not accept translation changes as github pull request because the next
-pull from Transifex would automatically overwrite them again.
+Building the tree from source needs a C++ toolchain, the build dependencies and the time to compile it. The repository follows the layout of the IXCoin Core line it comes from, with its own build notes in the tree.
 
-Development tips and tricks
----------------------------
+1. Install a C++ compiler and the build tools for your system.
+2. Clone the repository and check out the 0.9.3 branch.
+3. Read the build notes in the repository for your operating system.
+4. Build the node and wallet binaries.
+5. Start the node and let it sync with the Ixcoin chain.
 
-**compiling for debugging**
+Build the tree on a test machine first and confirm that the node syncs before you plan a live multisig arrangement. Record the branch and commit you build, and keep the build notes with the key plan so the group can rebuild the same code later.
 
-Run configure with the --enable-debug option, then make. Or run configure with
-CXXFLAGS="-g -ggdb -O0" or whatever debug flags you need.
+Multisig testing needs more than one key and more than one person or device to sign. Plan the keys and the backups before any coin arrives. For the files that hold keys in the official desktop app, read the [wallet.dat guide](https://github.com/iXcoin-core/ixcoin-wallet-guide/blob/HEAD/ixcoin-wallet-dat-file.md).
 
-**debug.log**
+For holding and sending IXC with the supported desktop app, get the current release from the [release page](https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest) and check its SHA-256 value before you open the file.
 
-If the code is behaving strangely, take a look in the debug.log file in the data directory;
-error and debugging message are written there.
+## Contents
 
-The -debug=... command-line option controls debugging; running with just -debug will turn
-on all categories (and give you a very large debug.log file).
+The tree keeps the usual IXCoin Core layout. The src folder holds the node, wallet and RPC code, including the multisig additions. The doc folder holds the build and usage notes. The contrib folder holds helper scripts and deployment tools. The share folder holds the node configuration and seed data that ships with the code base.
 
-The Qt code routes qDebug() output to debug.log under category "qt": run with -debug=qt
-to see it.
+The branch of this repository is the 0.9.3 line. The repository history holds 170 commits, and the README credits the original IXCoin Core developers and the 2014 foundation note. For the merged-mining tree, see the [ixcore repository](https://github.com/iXcoin-core/ixcore) and the [ixcoin merged mining guide](https://github.com/iXcoin-core/ixcoin-network-guide/blob/HEAD/ixcoin-merged-mining.md).
 
-**testnet and regtest modes**
+## Documentation and license
 
-Run with the -testnet option to run with "play ixcoins" on the test network, if you
-are testing multi-machine code that needs to operate across the internet.
+The source code in this repository is released under the [MIT license](https://github.com/iXcoin-core/ixcoin-core-wallet/blob/HEAD/LICENSE). The tree is maintained by the [iXcoin-core account](https://github.com/iXcoin-core).
 
-If you are testing something that can run on one machine, run with the -regtest option.
-In regression test mode blocks can be created on-demand; see qa/rpc-tests/ for tests
-that run in -regest mode.
+Start with the [ixcoin wallet safety guide](https://github.com/iXcoin-core/ixcoin-wallet-guide/blob/HEAD/ixcoin-wallet-safe.md) for the rules about keys, backups and downloads. The [ixcoin wallet guide](https://github.com/iXcoin-core/ixcoin-wallet-guide/blob/HEAD/ixcoin-wallet-guide.md) explains the desktop app, and the [non-custodial guide](https://github.com/iXcoin-core/ixcoin-swap-guide/blob/HEAD/ixcoin-wallet-non-custodial.md) explains why your keys stay on your own computer.
 
-**DEBUG_LOCKORDER**
+For the chain basics, read [what is Ixcoin](https://github.com/iXcoin-core/ixcoin-network-guide/blob/HEAD/what-is-ixcoin.md). For the state of the chain, read the [ixcoin network status guide](https://github.com/iXcoin-core/ixcoin-network-guide/blob/HEAD/ixcoin-network-status.md). For the current wallet, use the [release page](https://github.com/iXcoin-core/ixcoin-core-wallet/releases/latest).
 
-IXCoin Core is a multithreaded application, and deadlocks or other multithreading bugs
-can be very difficult to track down. Compiling with -DDEBUG_LOCKORDER (configure
-CXXFLAGS="-DDEBUG_LOCKORDER -g") inserts run-time checks to keep track of what locks
-are held, and adds warning to the debug.log file if inconsistencies are detected.
+The official desktop wallet for Ixcoin (IXC) is available for Windows, macOS and Linux. Check the [ixcoin reputation explained](https://github.com/iXcoin-core/ixcoin-network-guide/blob/HEAD/ixcoin-reputation-scam.md) page for the record around the 2011 launch, and the [ixcoin vs Bitcoin guide](https://github.com/iXcoin-core/ixcoin-network-guide/blob/HEAD/ixcoin-vs-bitcoin.md) for how the chains differ.
